@@ -3,7 +3,7 @@ here<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RED JARVIS AI</title>
+<title>JARVIS AI Assistant</title>
 
 <style>
 * {
@@ -13,107 +13,141 @@ here<!DOCTYPE html>
 body {
   margin: 0;
   min-height: 100vh;
-  background: radial-gradient(circle, #500000, #160000 65%, #050000);
-  color: #ff3838;
+  background: radial-gradient(circle at center, #350000, #100000 65%, #050000);
+  color: #ff3333;
   font-family: Arial, sans-serif;
   text-align: center;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  overflow-x: hidden;
 }
 
 .container {
-  width: 92%;
-  max-width: 500px;
-  padding: 25px;
-  border: 1px solid #ff2222;
-  border-radius: 20px;
-  background: rgba(30,0,0,.85);
-  box-shadow: 0 0 30px #ff000055;
+  width: 100%;
+  max-width: 600px;
+  margin: auto;
+  padding: 22px 16px;
 }
 
 h1 {
   font-size: 34px;
-  letter-spacing: 5px;
-  text-shadow: 0 0 15px red;
+  letter-spacing: 6px;
+  color: #ff2525;
+  text-shadow: 0 0 12px red, 0 0 25px #ff0000;
+  margin-bottom: 5px;
 }
 
-.arc {
-  width: 145px;
-  height: 145px;
-  border: 5px solid #ff2222;
-  border-radius: 50%;
+.status {
+  color: #ff7777;
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 25px;
+}
+
+.reactor {
+  width: 170px;
+  height: 170px;
   margin: 25px auto;
+  border-radius: 50%;
+  border: 5px solid #ff2424;
+  box-shadow: 0 0 15px red, 0 0 40px #ff0000,
+              inset 0 0 25px #ff0000;
   display: flex;
-  justify-content: center;
   align-items: center;
-  box-shadow: 0 0 25px red, inset 0 0 20px red;
+  justify-content: center;
   animation: pulse 2s infinite;
 }
 
 .core {
-  width: 65px;
-  height: 65px;
+  width: 85px;
+  height: 85px;
   border-radius: 50%;
-  background: #ff3333;
-  box-shadow: 0 0 35px red;
+  background: radial-gradient(circle, #fff, #ff4444, #a00000);
+  box-shadow: 0 0 25px red, 0 0 50px #ff0000;
 }
 
 @keyframes pulse {
-  50% { transform: scale(1.07); }
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 15px red, 0 0 35px red;
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px red, 0 0 60px red;
+  }
 }
 
-#status {
-  color: #ffaaaa;
-  margin: 15px;
+#clock {
+  font-size: 32px;
+  color: white;
+  text-shadow: 0 0 12px red;
+  margin-top: 20px;
+}
+
+#date {
+  color: #ff9999;
+  margin-top: 7px;
+  font-size: 14px;
+}
+
+#greeting {
+  color: white;
+  font-size: 17px;
+  margin: 25px 0;
+}
+
+.panel {
+  border: 1px solid #ff3333;
+  border-radius: 15px;
+  padding: 15px;
+  background: rgba(80, 0, 0, 0.25);
+  box-shadow: 0 0 15px rgba(255,0,0,0.3);
+  margin-top: 20px;
+}
+
+#messages {
+  min-height: 75px;
+  max-height: 180px;
+  overflow-y: auto;
+  text-align: left;
+  color: white;
+  font-size: 14px;
+  line-height: 1.6;
 }
 
 button {
-  background: #a80000;
+  background: linear-gradient(135deg, #ff3333, #850000);
   color: white;
-  border: 1px solid red;
-  border-radius: 10px;
-  padding: 14px 20px;
-  margin: 8px;
-  font-size: 15px;
+  border: 1px solid #ff7777;
+  border-radius: 8px;
+  padding: 12px 15px;
+  margin: 5px;
+  font-weight: bold;
   cursor: pointer;
-  box-shadow: 0 0 12px #ff000055;
+  box-shadow: 0 0 10px rgba(255,0,0,0.4);
 }
 
 button:active {
-  background: red;
+  transform: scale(0.96);
 }
 
-#listenBtn.active {
-  background: #250000;
-  border: 2px solid #ff3333;
-  box-shadow: 0 0 20px red;
-}
-
-input {
-  width: 90%;
+input, select {
+  width: 100%;
   padding: 13px;
-  border-radius: 10px;
-  border: 1px solid red;
-  background: #180000;
+  margin: 8px 0;
+  background: #160000;
   color: white;
-  margin: 10px;
+  border: 1px solid #ff3333;
+  border-radius: 8px;
+  outline: none;
 }
 
-#response {
-  color: #ffcccc;
-  min-height: 40px;
+.controls {
+  margin-top: 15px;
 }
 
-.apps {
+.small {
+  font-size: 11px;
+  color: #ff9999;
   margin-top: 20px;
-  padding: 12px;
-  border: 1px solid #771111;
-  border-radius: 12px;
-}
-
-.apps p {
-  color: #ffaaaa;
 }
 </style>
 </head>
@@ -123,372 +157,257 @@ input {
 <div class="container">
 
 <h1>J.A.R.V.I.S</h1>
+<div class="status">STARK INDUSTRIES • ONLINE</div>
 
-<p>JUST A RATHER VERY INTELLIGENT SYSTEM</p>
-
-<div class="arc">
-<div class="core"></div>
+<div class="reactor">
+  <div class="core"></div>
 </div>
 
-<h3 id="status">SYSTEM ONLINE</h3>
+<div id="clock">00:00:00</div>
+<div id="date"></div>
 
-<input id="command"
-placeholder="Ask me anything, sir...">
+<div id="greeting">Welcome, Sir.</div>
 
-<br>
+<div class="panel">
+  <div id="messages">
+    JARVIS: Systems are online, Sir.
+  </div>
+</div>
 
-<button id="listenBtn" onclick="toggleListening()">
-ACTIVATE JARVIS
-</button>
+<div class="panel">
 
-<button onclick="send()">SEND</button>
+  <button onclick="startJarvis()">START JARVIS</button>
+  <button onclick="stopVoice()">STOP VOICE</button>
 
-<p id="response">
-Good evening, sir. How may I assist you?
-</p>
+  <p style="color:white;font-size:13px;">
+    SELECT AI VOICE
+  </p>
 
-<div class="apps">
-<h3>APP CONTROL</h3>
-<p>Say: Open YouTube</p>
-<p>Say: Open Instagram</p>
-<p>Say: Open WhatsApp</p>
-<p>Say: Open Google</p>
+  <select id="voiceSelect"></select>
+
+  <button onclick="testVoice()">TEST MALE VOICE</button>
+
+  <div class="controls">
+    <input id="command"
+      type="text"
+      placeholder="Type your command, Sir...">
+
+    <button onclick="sendCommand()">SEND</button>
+    <button onclick="listen()">SPEAK</button>
+  </div>
+
+</div>
+
+<div class="small">
+  JARVIS AI • PERSONAL ASSISTANT
 </div>
 
 </div>
 
 <script>
 
-const statusText = document.getElementById("status");
-const response = document.getElementById("response");
-const command = document.getElementById("command");
-const listenBtn = document.getElementById("listenBtn");
+const messages = document.getElementById("messages");
+const voiceSelect = document.getElementById("voiceSelect");
 
-let recognition = null;
-let shouldListen = false;
-let restartTimer = null;
-let speaking = false;
+function updateClock() {
+  const now = new Date();
 
-// VOICE SYSTEM
+  document.getElementById("clock").textContent =
+    now.toLocaleTimeString();
 
-function speak(text) {
+  document.getElementById("date").textContent =
+    now.toDateString();
+}
 
-  speechSynthesis.cancel();
+setInterval(updateClock, 1000);
+updateClock();
 
-  let msg = new SpeechSynthesisUtterance(text);
+function addMessage(sender, message) {
+  messages.innerHTML +=
+    "<p><b>" + sender + ":</b> " + message + "</p>";
 
-  msg.rate = 1.15;
-  msg.pitch = 0.8;
-  msg.volume = 1;
-  msg.lang = "en-IN";
+  messages.scrollTop = messages.scrollHeight;
+}
 
-  let voices = speechSynthesis.getVoices();
+function getGreeting() {
+  const hour = new Date().getHours();
 
-  let voice = voices.find(v =>
-    /male|david|daniel|mark|alex/i.test(v.name)
+  if (hour < 12) return "Good morning, Sir.";
+  if (hour < 17) return "Good afternoon, Sir.";
+  return "Good evening, Sir.";
+}
+
+document.getElementById("greeting").textContent =
+  getGreeting();
+
+let voices = [];
+
+function loadVoices() {
+  voices = speechSynthesis.getVoices();
+
+  voiceSelect.innerHTML = "";
+
+  voices.forEach((voice, index) => {
+    if (voice.lang.toLowerCase().startsWith("en")) {
+      const option = document.createElement("option");
+      option.value = index;
+      option.textContent = voice.name + " (" + voice.lang + ")";
+      voiceSelect.appendChild(option);
+    }
+  });
+
+  const preferred = voices.findIndex(v =>
+    /david|daniel|alex|mark|guy|james|matthew/i.test(v.name)
   );
 
-  if (voice) msg.voice = voice;
-
-  msg.onstart = () => {
-    speaking = true;
-  };
-
-  msg.onend = () => {
-    speaking = false;
-  };
-
-  speechSynthesis.speak(msg);
-
-  response.innerText = text;
+  if (preferred !== -1) {
+    voiceSelect.value = preferred;
+  }
 }
 
-// OPEN WEBSITE SYSTEM
+loadVoices();
+speechSynthesis.onvoiceschanged = loadVoices;
 
-function openWebsite(url, name) {
+function speak(text) {
+  speechSynthesis.cancel();
 
-  speak("Opening " + name + ", sir.");
+  const speech = new SpeechSynthesisUtterance(text);
 
-  const newTab = window.open(url, "_blank");
+  const selectedVoice = voices[voiceSelect.value];
 
-  if (!newTab) {
-    response.innerText =
-      "Please allow pop-ups in your browser to open " + name + ".";
+  if (selectedVoice) {
+    speech.voice = selectedVoice;
   }
 
+  speech.rate = 0.88;
+  speech.pitch = 0.78;
+  speech.volume = 1;
+
+  speechSynthesis.speak(speech);
 }
 
-// COMMAND SYSTEM
-
-function send() {
-
-  let text = command.value.toLowerCase().trim();
-
-  if (!text) return;
-
-  let answer = "Sorry sir, I don't understand that command yet.";
-
-  // APPLICATION COMMANDS
-
-  if (text.includes("open youtube")) {
-
-    openWebsite("https://www.youtube.com", "YouTube");
-    command.value = "";
-    return;
-
-  }
-
-  else if (text.includes("open instagram")) {
-
-    openWebsite("https://www.instagram.com", "Instagram");
-    command.value = "";
-    return;
-
-  }
-
-  else if (text.includes("open whatsapp")) {
-
-    openWebsite("https://web.whatsapp.com", "WhatsApp");
-    command.value = "";
-    return;
-
-  }
-
-  else if (text.includes("open google") ||
-           text.includes("open chrome")) {
-
-    openWebsite("https://www.google.com", "Google");
-    command.value = "";
-    return;
-
-  }
-
-  // BASIC COMMANDS
-
-  else if (text.includes("hello") || text === "hi") {
-
-    answer = "Hello sir. All systems are operational.";
-
-  }
-
-  else if (text.includes("your name")) {
-
-    answer = "I am JARVIS, your personal assistant.";
-
-  }
-
-  else if (text.includes("who created you")) {
-
-    answer = "I was created as your personal digital assistant.";
-
-  }
-
-  else if (text.includes("time")) {
-
-    answer = "The current time is " +
-    new Date().toLocaleTimeString();
-
-  }
-
-  else if (text.includes("date")) {
-
-    answer = "Today's date is " +
-    new Date().toDateString();
-
-  }
-
-  else if (text.includes("good morning")) {
-
-    answer = "Good morning sir. Have a productive day.";
-
-  }
-
-  else if (text.includes("good evening")) {
-
-    answer = "Good evening sir. How may I assist you?";
-
-  }
-
-  else if (text.includes("how are you")) {
-
-    answer = "I am functioning perfectly, sir.";
-
-  }
-
-  else if (text.includes("are you online")) {
-
-    answer = "Yes sir. All systems are online.";
-
-  }
-
-  else if (text.includes("introduce yourself")) {
-
-    answer = "I am JARVIS. Your personal digital assistant. Ready to assist you, sir.";
-
-  }
-
-  else if (text.includes("what can you do")) {
-
-    answer = "I can open websites, tell time and date, and respond to basic commands.";
-
-  }
-
-  else if (text.includes("thank")) {
-
-    answer = "You're welcome sir. Always at your service.";
-
-  }
-
-  else if (text.includes("goodbye")) {
-
-    answer = "Goodbye sir. Have a wonderful day.";
-
-  }
-
-  speak(answer);
-
-  command.value = "";
-
+function testVoice() {
+  speak("Hello Sir. JARVIS systems are fully operational.");
 }
 
-// CONTINUOUS LISTENING
+function startJarvis() {
+  speak(getGreeting() + " JARVIS systems are online. How may I assist you?");
+}
 
-function toggleListening() {
+function stopVoice() {
+  speechSynthesis.cancel();
+}
 
-  const Recognition =
-  window.SpeechRecognition ||
-  window.webkitSpeechRecognition;
+function reply(text) {
+  addMessage("JARVIS", text);
+  speak(text);
+}
 
-  if (!Recognition) {
+function processCommand(command) {
+  const cmd = command.toLowerCase().trim();
 
-    speak("Voice recognition is not supported in this browser.");
-    return;
+  addMessage("YOU", command);
 
+  if (cmd.includes("hello") || cmd.includes("hi")) {
+    reply("Hello Sir. How can I assist you?");
   }
 
-  if (shouldListen) {
+  else if (cmd.includes("time")) {
+    reply("The current time is " +
+      new Date().toLocaleTimeString());
+  }
 
-    shouldListen = false;
+  else if (cmd.includes("date")) {
+    reply("Today's date is " +
+      new Date().toDateString());
+  }
 
-    clearTimeout(restartTimer);
+  else if (cmd.includes("who are you")) {
+    reply("I am JARVIS, your personal AI assistant.");
+  }
 
-    if (recognition) {
-      recognition.onend = null;
-      recognition.stop();
+  else if (cmd.includes("how are you")) {
+    reply("All systems are functioning normally, Sir.");
+  }
+
+  else if (cmd.includes("thank")) {
+    reply("Always happy to assist, Sir.");
+  }
+
+  else if (cmd.includes("open youtube")) {
+    reply("Opening YouTube, Sir.");
+    window.open("https://www.youtube.com", "_blank");
+  }
+
+  else if (cmd.includes("open google")) {
+    reply("Opening Google, Sir.");
+    window.open("https://www.google.com", "_blank");
+  }
+
+  else if (cmd.includes("open github")) {
+    reply("Opening GitHub, Sir.");
+    window.open("https://github.com", "_blank");
+  }
+
+  else if (cmd.includes("stop")) {
+    stopVoice();
+    addMessage("JARVIS", "Voice stopped, Sir.");
+  }
+
+  else {
+    reply("I am sorry Sir. I do not understand that command yet.");
+  }
+}
+
+function sendCommand() {
+  const input = document.getElementById("command");
+  const command = input.value.trim();
+
+  if (command !== "") {
+    processCommand(command);
+    input.value = "";
+  }
+}
+
+document.getElementById("command").addEventListener(
+  "keydown", function(event) {
+    if (event.key === "Enter") {
+      sendCommand();
     }
+  }
+);
 
-    listenBtn.innerText = "ACTIVATE JARVIS";
-    listenBtn.classList.remove("active");
+function listen() {
+  const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
 
-    statusText.innerText = "SYSTEM OFFLINE";
-
-    speechSynthesis.cancel();
-
-    response.innerText = "JARVIS deactivated, sir.";
-
+  if (!SpeechRecognition) {
+    reply("Voice recognition is not supported in this browser.");
     return;
-
   }
 
-  shouldListen = true;
+  const recognition = new SpeechRecognition();
 
-  recognition = new Recognition();
-
-  recognition.lang = "en-IN";
-  recognition.continuous = true;
+  recognition.lang = "en-US";
+  recognition.continuous = false;
   recognition.interimResults = false;
-  recognition.maxAlternatives = 1;
 
-  recognition.onstart = () => {
+  addMessage("JARVIS", "Listening, Sir...");
 
-    statusText.innerText = "LISTENING...";
-    listenBtn.innerText = "TURN OFF JARVIS";
-    listenBtn.classList.add("active");
+  recognition.onresult = function(event) {
+    const command =
+      event.results[0][0].transcript;
 
+    processCommand(command);
   };
 
-  recognition.onresult = event => {
-
-    let last = event.results.length - 1;
-
-    let spokenText =
-    event.results[last][0].transcript;
-
-    command.value = spokenText;
-
-    send();
-
+  recognition.onerror = function() {
+    addMessage("JARVIS", "Microphone error. Please try again.");
   };
 
-  recognition.onerror = event => {
-
-    if (event.error === "not-allowed") {
-
-      shouldListen = false;
-
-      listenBtn.innerText = "ACTIVATE JARVIS";
-      listenBtn.classList.remove("active");
-
-      statusText.innerText = "MICROPHONE PERMISSION REQUIRED";
-
-    }
-
-  };
-
-  recognition.onend = () => {
-
-    if (shouldListen) {
-
-      statusText.innerText = "RECONNECTING...";
-
-      restartTimer = setTimeout(() => {
-
-        if (shouldListen) {
-
-          try {
-            recognition.start();
-          } catch(error) {
-            statusText.innerText = "RESTARTING...";
-          }
-
-        }
-
-      }, 700);
-
-    }
-
-    else {
-
-      statusText.innerText = "SYSTEM OFFLINE";
-
-    }
-
-  };
-
-  try {
-    recognition.start();
-  }
-
-  catch(error) {
-
-    shouldListen = false;
-    statusText.innerText = "SYSTEM ERROR";
-
-  }
-
+  recognition.start();
 }
-
-// ENTER KEY
-
-command.addEventListener("keydown", function(event) {
-
-  if (event.key === "Enter") {
-    send();
-  }
-
-});
-
-speechSynthesis.getVoices();
 
 </script>
 
