@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+here<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -28,7 +28,7 @@ body {
   padding: 25px;
   border: 1px solid #ff2222;
   border-radius: 20px;
-  background: rgba(30,0,0,.75);
+  background: rgba(30,0,0,.85);
   box-shadow: 0 0 30px #ff000055;
 }
 
@@ -73,8 +73,8 @@ button {
   color: white;
   border: 1px solid red;
   border-radius: 10px;
-  padding: 13px 20px;
-  margin: 6px;
+  padding: 14px 20px;
+  margin: 8px;
   font-size: 15px;
   cursor: pointer;
   box-shadow: 0 0 12px #ff000055;
@@ -82,6 +82,12 @@ button {
 
 button:active {
   background: red;
+}
+
+#listenBtn.active {
+  background: #250000;
+  border: 2px solid #ff3333;
+  box-shadow: 0 0 20px red;
 }
 
 input {
@@ -93,6 +99,22 @@ input {
   color: white;
   margin: 10px;
 }
+
+#response {
+  color: #ffcccc;
+  min-height: 40px;
+}
+
+.apps {
+  margin-top: 20px;
+  padding: 12px;
+  border: 1px solid #771111;
+  border-radius: 12px;
+}
+
+.apps p {
+  color: #ffaaaa;
+}
 </style>
 </head>
 
@@ -101,6 +123,7 @@ input {
 <div class="container">
 
 <h1>J.A.R.V.I.S</h1>
+
 <p>JUST A RATHER VERY INTELLIGENT SYSTEM</p>
 
 <div class="arc">
@@ -109,14 +132,28 @@ input {
 
 <h3 id="status">SYSTEM ONLINE</h3>
 
-<input id="command" placeholder="Ask me anything...">
+<input id="command"
+placeholder="Ask me anything, sir...">
 
 <br>
 
-<button onclick="listen()">🎤 ACTIVATE</button>
+<button id="listenBtn" onclick="toggleListening()">
+ACTIVATE JARVIS
+</button>
+
 <button onclick="send()">SEND</button>
 
-<p id="response">Good evening, sir. How may I assist you?</p>
+<p id="response">
+Good evening, sir. How may I assist you?
+</p>
+
+<div class="apps">
+<h3>APP CONTROL</h3>
+<p>Say: Open YouTube</p>
+<p>Say: Open Instagram</p>
+<p>Say: Open WhatsApp</p>
+<p>Say: Open Google</p>
+</div>
 
 </div>
 
@@ -125,93 +162,331 @@ input {
 const statusText = document.getElementById("status");
 const response = document.getElementById("response");
 const command = document.getElementById("command");
+const listenBtn = document.getElementById("listenBtn");
+
+let recognition = null;
+let shouldListen = false;
+let restartTimer = null;
+let speaking = false;
+
+// VOICE SYSTEM
 
 function speak(text) {
+
   speechSynthesis.cancel();
 
   let msg = new SpeechSynthesisUtterance(text);
+
   msg.rate = 1.15;
   msg.pitch = 0.8;
+  msg.volume = 1;
+  msg.lang = "en-IN";
 
   let voices = speechSynthesis.getVoices();
+
   let voice = voices.find(v =>
-    /male|david|daniel/i.test(v.name)
+    /male|david|daniel|mark|alex/i.test(v.name)
   );
 
   if (voice) msg.voice = voice;
 
+  msg.onstart = () => {
+    speaking = true;
+  };
+
+  msg.onend = () => {
+    speaking = false;
+  };
+
   speechSynthesis.speak(msg);
+
   response.innerText = text;
 }
 
+// OPEN WEBSITE SYSTEM
+
+function openWebsite(url, name) {
+
+  speak("Opening " + name + ", sir.");
+
+  const newTab = window.open(url, "_blank");
+
+  if (!newTab) {
+    response.innerText =
+      "Please allow pop-ups in your browser to open " + name + ".";
+  }
+
+}
+
+// COMMAND SYSTEM
+
 function send() {
+
   let text = command.value.toLowerCase().trim();
 
   if (!text) return;
 
-  let answer = "I'm listening, sir. Please give me another command.";
+  let answer = "Sorry sir, I don't understand that command yet.";
 
-  if (text.includes("hello") || text.includes("hi")) {
+  // APPLICATION COMMANDS
+
+  if (text.includes("open youtube")) {
+
+    openWebsite("https://www.youtube.com", "YouTube");
+    command.value = "";
+    return;
+
+  }
+
+  else if (text.includes("open instagram")) {
+
+    openWebsite("https://www.instagram.com", "Instagram");
+    command.value = "";
+    return;
+
+  }
+
+  else if (text.includes("open whatsapp")) {
+
+    openWebsite("https://web.whatsapp.com", "WhatsApp");
+    command.value = "";
+    return;
+
+  }
+
+  else if (text.includes("open google") ||
+           text.includes("open chrome")) {
+
+    openWebsite("https://www.google.com", "Google");
+    command.value = "";
+    return;
+
+  }
+
+  // BASIC COMMANDS
+
+  else if (text.includes("hello") || text === "hi") {
+
     answer = "Hello sir. All systems are operational.";
+
   }
-  else if (text.includes("time")) {
-    answer = "The current time is " +
-      new Date().toLocaleTimeString();
-  }
-  else if (text.includes("date")) {
-    answer = "Today's date is " +
-      new Date().toDateString();
-  }
+
   else if (text.includes("your name")) {
+
     answer = "I am JARVIS, your personal assistant.";
+
   }
+
+  else if (text.includes("who created you")) {
+
+    answer = "I was created as your personal digital assistant.";
+
+  }
+
+  else if (text.includes("time")) {
+
+    answer = "The current time is " +
+    new Date().toLocaleTimeString();
+
+  }
+
+  else if (text.includes("date")) {
+
+    answer = "Today's date is " +
+    new Date().toDateString();
+
+  }
+
   else if (text.includes("good morning")) {
-    answer = "Good morning, sir.";
+
+    answer = "Good morning sir. Have a productive day.";
+
   }
+
   else if (text.includes("good evening")) {
-    answer = "Good evening, sir.";
+
+    answer = "Good evening sir. How may I assist you?";
+
   }
+
+  else if (text.includes("how are you")) {
+
+    answer = "I am functioning perfectly, sir.";
+
+  }
+
+  else if (text.includes("are you online")) {
+
+    answer = "Yes sir. All systems are online.";
+
+  }
+
+  else if (text.includes("introduce yourself")) {
+
+    answer = "I am JARVIS. Your personal digital assistant. Ready to assist you, sir.";
+
+  }
+
+  else if (text.includes("what can you do")) {
+
+    answer = "I can open websites, tell time and date, and respond to basic commands.";
+
+  }
+
   else if (text.includes("thank")) {
-    answer = "You're welcome, sir.";
+
+    answer = "You're welcome sir. Always at your service.";
+
+  }
+
+  else if (text.includes("goodbye")) {
+
+    answer = "Goodbye sir. Have a wonderful day.";
+
   }
 
   speak(answer);
+
   command.value = "";
+
 }
 
-function listen() {
+// CONTINUOUS LISTENING
+
+function toggleListening() {
+
   const Recognition =
-    window.SpeechRecognition ||
-    window.webkitSpeechRecognition;
+  window.SpeechRecognition ||
+  window.webkitSpeechRecognition;
 
   if (!Recognition) {
+
     speak("Voice recognition is not supported in this browser.");
     return;
+
   }
 
-  let recognition = new Recognition();
+  if (shouldListen) {
+
+    shouldListen = false;
+
+    clearTimeout(restartTimer);
+
+    if (recognition) {
+      recognition.onend = null;
+      recognition.stop();
+    }
+
+    listenBtn.innerText = "ACTIVATE JARVIS";
+    listenBtn.classList.remove("active");
+
+    statusText.innerText = "SYSTEM OFFLINE";
+
+    speechSynthesis.cancel();
+
+    response.innerText = "JARVIS deactivated, sir.";
+
+    return;
+
+  }
+
+  shouldListen = true;
+
+  recognition = new Recognition();
+
   recognition.lang = "en-IN";
+  recognition.continuous = true;
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
 
   recognition.onstart = () => {
+
     statusText.innerText = "LISTENING...";
+    listenBtn.innerText = "TURN OFF JARVIS";
+    listenBtn.classList.add("active");
+
   };
 
   recognition.onresult = event => {
-    command.value = event.results[0][0].transcript;
-    statusText.innerText = "PROCESSING...";
+
+    let last = event.results.length - 1;
+
+    let spokenText =
+    event.results[last][0].transcript;
+
+    command.value = spokenText;
+
     send();
+
   };
 
-  recognition.onerror = () => {
-    statusText.innerText = "SYSTEM ONLINE";
+  recognition.onerror = event => {
+
+    if (event.error === "not-allowed") {
+
+      shouldListen = false;
+
+      listenBtn.innerText = "ACTIVATE JARVIS";
+      listenBtn.classList.remove("active");
+
+      statusText.innerText = "MICROPHONE PERMISSION REQUIRED";
+
+    }
+
   };
 
   recognition.onend = () => {
-    statusText.innerText = "SYSTEM ONLINE";
+
+    if (shouldListen) {
+
+      statusText.innerText = "RECONNECTING...";
+
+      restartTimer = setTimeout(() => {
+
+        if (shouldListen) {
+
+          try {
+            recognition.start();
+          } catch(error) {
+            statusText.innerText = "RESTARTING...";
+          }
+
+        }
+
+      }, 700);
+
+    }
+
+    else {
+
+      statusText.innerText = "SYSTEM OFFLINE";
+
+    }
+
   };
 
-  recognition.start();
+  try {
+    recognition.start();
+  }
+
+  catch(error) {
+
+    shouldListen = false;
+    statusText.innerText = "SYSTEM ERROR";
+
+  }
+
 }
+
+// ENTER KEY
+
+command.addEventListener("keydown", function(event) {
+
+  if (event.key === "Enter") {
+    send();
+  }
+
+});
 
 speechSynthesis.getVoices();
 
