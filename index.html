@@ -1,1 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RED JARVIS AI</title>
 
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle, #500000, #160000 65%, #050000);
+  color: #ff3838;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  width: 92%;
+  max-width: 500px;
+  padding: 25px;
+  border: 1px solid #ff2222;
+  border-radius: 20px;
+  background: rgba(30,0,0,.75);
+  box-shadow: 0 0 30px #ff000055;
+}
+
+h1 {
+  font-size: 34px;
+  letter-spacing: 5px;
+  text-shadow: 0 0 15px red;
+}
+
+.arc {
+  width: 145px;
+  height: 145px;
+  border: 5px solid #ff2222;
+  border-radius: 50%;
+  margin: 25px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 0 25px red, inset 0 0 20px red;
+  animation: pulse 2s infinite;
+}
+
+.core {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  background: #ff3333;
+  box-shadow: 0 0 35px red;
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.07); }
+}
+
+#status {
+  color: #ffaaaa;
+  margin: 15px;
+}
+
+button {
+  background: #a80000;
+  color: white;
+  border: 1px solid red;
+  border-radius: 10px;
+  padding: 13px 20px;
+  margin: 6px;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 0 12px #ff000055;
+}
+
+button:active {
+  background: red;
+}
+
+input {
+  width: 90%;
+  padding: 13px;
+  border-radius: 10px;
+  border: 1px solid red;
+  background: #180000;
+  color: white;
+  margin: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>J.A.R.V.I.S</h1>
+<p>JUST A RATHER VERY INTELLIGENT SYSTEM</p>
+
+<div class="arc">
+<div class="core"></div>
+</div>
+
+<h3 id="status">SYSTEM ONLINE</h3>
+
+<input id="command" placeholder="Ask me anything...">
+
+<br>
+
+<button onclick="listen()">🎤 ACTIVATE</button>
+<button onclick="send()">SEND</button>
+
+<p id="response">Good evening, sir. How may I assist you?</p>
+
+</div>
+
+<script>
+
+const statusText = document.getElementById("status");
+const response = document.getElementById("response");
+const command = document.getElementById("command");
+
+function speak(text) {
+  speechSynthesis.cancel();
+
+  let msg = new SpeechSynthesisUtterance(text);
+  msg.rate = 1.15;
+  msg.pitch = 0.8;
+
+  let voices = speechSynthesis.getVoices();
+  let voice = voices.find(v =>
+    /male|david|daniel/i.test(v.name)
+  );
+
+  if (voice) msg.voice = voice;
+
+  speechSynthesis.speak(msg);
+  response.innerText = text;
+}
+
+function send() {
+  let text = command.value.toLowerCase().trim();
+
+  if (!text) return;
+
+  let answer = "I'm listening, sir. Please give me another command.";
+
+  if (text.includes("hello") || text.includes("hi")) {
+    answer = "Hello sir. All systems are operational.";
+  }
+  else if (text.includes("time")) {
+    answer = "The current time is " +
+      new Date().toLocaleTimeString();
+  }
+  else if (text.includes("date")) {
+    answer = "Today's date is " +
+      new Date().toDateString();
+  }
+  else if (text.includes("your name")) {
+    answer = "I am JARVIS, your personal assistant.";
+  }
+  else if (text.includes("good morning")) {
+    answer = "Good morning, sir.";
+  }
+  else if (text.includes("good evening")) {
+    answer = "Good evening, sir.";
+  }
+  else if (text.includes("thank")) {
+    answer = "You're welcome, sir.";
+  }
+
+  speak(answer);
+  command.value = "";
+}
+
+function listen() {
+  const Recognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if (!Recognition) {
+    speak("Voice recognition is not supported in this browser.");
+    return;
+  }
+
+  let recognition = new Recognition();
+  recognition.lang = "en-IN";
+
+  recognition.onstart = () => {
+    statusText.innerText = "LISTENING...";
+  };
+
+  recognition.onresult = event => {
+    command.value = event.results[0][0].transcript;
+    statusText.innerText = "PROCESSING...";
+    send();
+  };
+
+  recognition.onerror = () => {
+    statusText.innerText = "SYSTEM ONLINE";
+  };
+
+  recognition.onend = () => {
+    statusText.innerText = "SYSTEM ONLINE";
+  };
+
+  recognition.start();
+}
+
+speechSynthesis.getVoices();
+
+</script>
+
+</body>
+</html>
